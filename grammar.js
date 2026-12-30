@@ -93,7 +93,7 @@ export default grammar({
       prec.right(
         seq(
           field("location", $.location),
-          NEWLINE,
+          prec.right(repeat1(NEWLINE)),
           optional(field("changes", $.changes))
         )
       ),
